@@ -16,7 +16,7 @@ pip install -e .
 
 ## Verificações
 
-As mesmas que o CI executa em cada PR:
+Rode antes de abrir um PR:
 
 ```bash
 ruff format --check .
@@ -71,4 +71,4 @@ implementação real.
 ## Convenções
 
 - Nomes no código em inglês; docstrings, comentários e commits em português.
-- `main` protegida: toda mudança entra por PR com ao menos 1 aprovação e CI verde.
+- `main` protegida: toda mudança entra por PR com ao menos 1 aprovação.
