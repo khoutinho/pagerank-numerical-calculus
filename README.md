@@ -33,6 +33,23 @@ O PageRank `r` satisfaz `r = αPr + (1 − α)v`, equivalente ao sistema linear
   Atenção: `nx.google_matrix` usa a convenção transposta (linha-estocástica).
 - Páginas sem links de saída recebem a coluna uniforme `1/n`.
 - `v` é o vetor uniforme `1/n`.
+- Autolaços são descartados por padrão
+  (`build_transition_matrix(G, keep_self_loops=False)`).
+
+## Dados
+
+- **Grafos sintéticos**: `src.graphs.random_graph(n, avg_out_degree, seed)`,
+  Erdős–Rényi dirigido.
+- **Exemplo manual**: `src.graphs.example_graph()`, 5 páginas.
+- **Rede real**: [Email-Eu-core](https://snap.stanford.edu/data/email-Eu-core.html),
+  do Stanford Network Analysis Project (SNAP), versionada em
+  `data/real/email-Eu-core.txt.gz` e carregada por
+  `src.graphs.load_email_eu_core()`. 1.005 nós, 25.571 arestas (642 autolaços).
+  Referências do dataset:
+  - Hao Yin, Austin R. Benson, Jure Leskovec e David F. Gleich.
+    *Local Higher-order Graph Clustering*. KDD, 2017.
+  - Jure Leskovec, Jon Kleinberg e Christos Faloutsos.
+    *Graph Evolution: Densification and Shrinking Diameters*. ACM TKDD, 2007.
 
 ## Contrato dos métodos
 
@@ -51,8 +68,10 @@ infraestrutura de benchmark.
 ## Estrutura
 
 ```text
+data/real/               # Email-Eu-core (SNAP)
 src/
-├── pagerank.py          # P → (A, b) e resíduo
+├── graphs.py            # exemplo, grafos sintéticos e rede real
+├── pagerank.py          # G → P, P → (A, b) e resíduo
 └── methods/
     ├── base.py          # SolverResult e Solver (contrato)
     ├── power.py         # Pessoa 1
@@ -60,7 +79,9 @@ src/
     ├── gauss_seidel.py  # Pessoa 2
     └── gaussian_elimination.py  # Pessoa 3
 tests/
-└── test_contract.py     # regras que todo método registrado deve cumprir
+├── test_contract.py     # regras que todo método registrado deve cumprir
+├── test_graphs.py       # grafos e matriz de transição
+└── test_pagerank.py     # sistema linear e resíduo
 ```
 
 Os métodos ainda são implementações provisórias (stubs) que resolvem o sistema
