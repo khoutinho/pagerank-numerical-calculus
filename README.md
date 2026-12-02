@@ -67,8 +67,3 @@ Os métodos ainda são implementações provisórias (stubs) que resolvem o sist
 com `np.linalg.solve`, para que o benchmark e os experimentos possam ser
 desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
 implementação real.
-
-## Convenções
-
-- Nomes no código em inglês; docstrings, comentários e commits em português.
-- `main` protegida: toda mudança entra por PR com ao menos 1 aprovação.
