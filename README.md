@@ -81,10 +81,12 @@ src/
 tests/
 ├── test_contract.py     # regras que todo método registrado deve cumprir
 ├── test_graphs.py       # grafos e matriz de transição
+├── test_power.py        # Método das Potências
 └── test_pagerank.py     # sistema linear e resíduo
 ```
 
-Os métodos ainda são implementações provisórias (stubs) que resolvem o sistema
-com `np.linalg.solve`, para que o benchmark e os experimentos possam ser
-desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
+O Método das Potências já está implementado. Jacobi, Gauss-Seidel e
+Eliminação de Gauss ainda são implementações provisórias (stubs) que resolvem o
+sistema com `np.linalg.solve`, para que o benchmark e os experimentos possam
+ser desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
 implementação real.
