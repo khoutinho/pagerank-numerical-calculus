@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pagerank-numerical-analysis"
+version = "0.1.0"
+description = "Análise comparativa de métodos numéricos aplicados ao algoritmo PageRank"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
