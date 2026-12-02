@@ -69,6 +69,9 @@ infraestrutura de benchmark.
 
 ```text
 data/real/               # Email-Eu-core (SNAP)
+experiments/
+└── real_network.py      # E06 — Pessoa 1
+results/tables/          # CSVs gerados pelos experimentos
 src/
 ├── graphs.py            # exemplo, grafos sintéticos e rede real
 ├── pagerank.py          # G → P, P → (A, b) e resíduo
@@ -82,7 +85,8 @@ tests/
 ├── test_contract.py     # regras que todo método registrado deve cumprir
 ├── test_graphs.py       # grafos e matriz de transição
 ├── test_power.py        # Método das Potências
-└── test_pagerank.py     # sistema linear e resíduo
+├── test_pagerank.py     # sistema linear e resíduo
+└── test_real_network.py # funções do E06
 ```
 
 O Método das Potências já está implementado. Jacobi, Gauss-Seidel e
@@ -90,3 +94,12 @@ Eliminação de Gauss ainda são implementações provisórias (stubs) que resol
 sistema com `np.linalg.solve`, para que o benchmark e os experimentos possam
 ser desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
 implementação real.
+
+## Experimentos
+
+Cada experimento roda a partir da raiz do repositório e grava os seus
+resultados em `results/`.
+
+| ID | Experimento | Comando | Saídas |
+|---|---|---|---|
+| E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_top10.csv`, `results/tables/e06_summary.csv` |
