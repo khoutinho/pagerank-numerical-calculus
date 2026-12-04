@@ -75,6 +75,10 @@ experiments/
 results/
 ├── figures/             # PNGs gerados pelos experimentos
 └── tables/              # CSVs gerados pelos experimentos
+├── real_network.py      # E06 — Pessoa 1
+├── tolerance.py         # E05 — Pessoa 3
+└── validation.py        # E01 — Pessoa 3
+results/tables/          # CSVs gerados pelos experimentos
 src/
 ├── graphs.py            # exemplo, grafos sintéticos e rede real
 ├── pagerank.py          # G → P, P → (A, b) e resíduo
@@ -91,6 +95,9 @@ tests/
 ├── test_jacobi.py       # Método de Jacobi
 ├── test_gauss_seidel.py # Método de Gauss-Seidel
 ├── test_method_equivalence.py
+├── test_gaussian_elimination.py  # Eliminação de Gauss
+├── test_validation.py   # funções do E01
+├── test_tolerance.py    # funções do E05
 ├── test_pagerank.py     # sistema linear e resíduo
 └── test_real_network.py # funções do E06
 ```
@@ -98,6 +105,11 @@ tests/
 O Método das Potências, Jacobi e Gauss-Seidel já estão implementados. A
 Eliminação de Gauss ainda é provisória (stub com `np.linalg.solve`) até a
 Pessoa 3 substituí-la pela implementação manual.
+O Método das Potências e a Eliminação de Gauss já estão implementados. Jacobi
+e Gauss-Seidel ainda são implementações provisórias (stubs) que resolvem o
+sistema com `np.linalg.solve`, para que o benchmark e os experimentos possam
+ser desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
+implementação real.
 
 ## Experimentos
 
@@ -108,3 +120,6 @@ resultados em `results/`.
 |---|---|---|---|
 | E02 | Equivalência Jacobi × Potências | `python -m experiments.method_equivalence` | `results/tables/e02_equivalence.csv`, `results/figures/e02_equivalence.png` |
 | E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_*.csv`, `results/figures/e06_top20_subgraph.png` |
+| E01 | Validação numérica (NumPy e NetworkX) | `python -m experiments.validation` | `results/tables/e01_validation.csv` |
+| E05 | Influência da tolerância na precisão | `python -m experiments.tolerance` | `results/tables/e05_tolerance.csv` |
+| E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_top10.csv`, `results/tables/e06_summary.csv` |
