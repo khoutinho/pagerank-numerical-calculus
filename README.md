@@ -70,8 +70,11 @@ infraestrutura de benchmark.
 ```text
 data/real/               # Email-Eu-core (SNAP)
 experiments/
-└── real_network.py      # E06 — Pessoa 1
-results/tables/          # CSVs gerados pelos experimentos
+├── method_equivalence.py  # E02 — Pessoa 2
+└── real_network.py        # E06 — Pessoa 1
+results/
+├── figures/             # PNGs gerados pelos experimentos
+└── tables/              # CSVs gerados pelos experimentos
 src/
 ├── graphs.py            # exemplo, grafos sintéticos e rede real
 ├── pagerank.py          # G → P, P → (A, b) e resíduo
@@ -80,20 +83,21 @@ src/
     ├── power.py         # Pessoa 1
     ├── jacobi.py        # Pessoa 2
     ├── gauss_seidel.py  # Pessoa 2
-    └── gaussian_elimination.py  # Pessoa 3
+    └── gaussian_elimination.py  # Pessoa 3 (ainda stub)
 tests/
 ├── test_contract.py     # regras que todo método registrado deve cumprir
 ├── test_graphs.py       # grafos e matriz de transição
 ├── test_power.py        # Método das Potências
+├── test_jacobi.py       # Método de Jacobi
+├── test_gauss_seidel.py # Método de Gauss-Seidel
+├── test_method_equivalence.py
 ├── test_pagerank.py     # sistema linear e resíduo
 └── test_real_network.py # funções do E06
 ```
 
-O Método das Potências já está implementado. Jacobi, Gauss-Seidel e
-Eliminação de Gauss ainda são implementações provisórias (stubs) que resolvem o
-sistema com `np.linalg.solve`, para que o benchmark e os experimentos possam
-ser desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
-implementação real.
+O Método das Potências, Jacobi e Gauss-Seidel já estão implementados. A
+Eliminação de Gauss ainda é provisória (stub com `np.linalg.solve`) até a
+Pessoa 3 substituí-la pela implementação manual.
 
 ## Experimentos
 
@@ -102,4 +106,5 @@ resultados em `results/`.
 
 | ID | Experimento | Comando | Saídas |
 |---|---|---|---|
-| E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_top10.csv`, `results/tables/e06_summary.csv` |
+| E02 | Equivalência Jacobi × Potências | `python -m experiments.method_equivalence` | `results/tables/e02_equivalence.csv`, `results/figures/e02_equivalence.png` |
+| E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_*.csv`, `results/figures/e06_top20_subgraph.png` |
