@@ -70,7 +70,8 @@ infraestrutura de benchmark.
 ```text
 data/real/               # Email-Eu-core (SNAP)
 experiments/
-└── real_network.py      # E06 — Pessoa 1
+├── real_network.py      # E06 — Pessoa 1
+└── validation.py        # E01 — Pessoa 3
 results/tables/          # CSVs gerados pelos experimentos
 src/
 ├── graphs.py            # exemplo, grafos sintéticos e rede real
@@ -86,6 +87,7 @@ tests/
 ├── test_graphs.py       # grafos e matriz de transição
 ├── test_power.py        # Método das Potências
 ├── test_gaussian_elimination.py  # Eliminação de Gauss
+├── test_validation.py   # funções do E01
 ├── test_pagerank.py     # sistema linear e resíduo
 └── test_real_network.py # funções do E06
 ```
@@ -103,4 +105,5 @@ resultados em `results/`.
 
 | ID | Experimento | Comando | Saídas |
 |---|---|---|---|
+| E01 | Validação numérica (NumPy e NetworkX) | `python -m experiments.validation` | `results/tables/e01_validation.csv` |
 | E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_top10.csv`, `results/tables/e06_summary.csv` |
