@@ -85,12 +85,13 @@ tests/
 ├── test_contract.py     # regras que todo método registrado deve cumprir
 ├── test_graphs.py       # grafos e matriz de transição
 ├── test_power.py        # Método das Potências
+├── test_gaussian_elimination.py  # Eliminação de Gauss
 ├── test_pagerank.py     # sistema linear e resíduo
 └── test_real_network.py # funções do E06
 ```
 
-O Método das Potências já está implementado. Jacobi, Gauss-Seidel e
-Eliminação de Gauss ainda são implementações provisórias (stubs) que resolvem o
+O Método das Potências e a Eliminação de Gauss já estão implementados. Jacobi
+e Gauss-Seidel ainda são implementações provisórias (stubs) que resolvem o
 sistema com `np.linalg.solve`, para que o benchmark e os experimentos possam
 ser desenvolvidos em paralelo. Cada responsável substitui o seu stub pela
 implementação real.
