@@ -1,2 +1,2 @@
 nos,arestas,autolacos,sem_links_de_saida,alpha,iteracoes,residuo,convergiu,kendall_tau_b,kendall_p_valor,intersecao_top10
-1005,25571,642,181,0.85,34,7.625066436627503e-09,True,0.9116350275972791,0.0,9
+1005,25571,642,181,0.85,34,7.625066461645468e-09,True,0.9117372813322988,0.0,9
