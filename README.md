@@ -63,7 +63,7 @@ O critério de parada de todos os métodos é `src.pagerank.residual`, que
 calcula `‖Ar − b‖₁`. Não reimplemente o resíduo em outro lugar.
 
 O tempo de execução não faz parte do resultado: ele é medido pela
-infraestrutura de benchmark.
+infraestrutura de benchmark (`src.benchmark`).
 
 ## Estrutura
 
@@ -72,6 +72,8 @@ data/real/               # Email-Eu-core (SNAP)
 experiments/
 ├── validation.py          # E01 — Pessoa 3
 ├── method_equivalence.py  # E02 — Pessoa 2
+├── convergence.py         # E03 — Pessoa 4
+├── scalability.py         # E04 — Pessoa 4
 ├── tolerance.py           # E05 — Pessoa 3
 └── real_network.py        # E06 — Pessoa 1
 results/
@@ -80,6 +82,8 @@ results/
 src/
 ├── graphs.py            # exemplo, grafos sintéticos e rede real
 ├── pagerank.py          # G → P, P → (A, b) e resíduo
+├── benchmark.py         # medição de tempo dos métodos — Pessoa 4
+├── visualization.py     # gráficos e tabelas — Pessoa 4
 └── methods/
     ├── base.py          # SolverResult e Solver (contrato)
     ├── power.py         # Pessoa 1
@@ -97,6 +101,10 @@ tests/
 ├── test_validation.py   # funções do E01
 ├── test_tolerance.py    # funções do E05
 ├── test_pagerank.py     # sistema linear e resíduo
+├── test_benchmark.py    # infraestrutura de benchmark
+├── test_visualization.py # gráficos e tabelas
+├── test_convergence.py  # funções do E03
+├── test_scalability.py  # funções do E04
 └── test_real_network.py # funções do E06
 ```
 
@@ -111,5 +119,7 @@ resultados em `results/`.
 |---|---|---|---|
 | E01 | Validação numérica (NumPy e NetworkX) | `python -m experiments.validation` | `results/tables/e01_validation.csv` |
 | E02 | Equivalência Jacobi × Potências | `python -m experiments.method_equivalence` | `results/tables/e02_equivalence.csv`, `results/figures/e02_equivalence.png` |
-| E05 | Influência da tolerância na precisão | `python -m experiments.tolerance` | `results/tables/e05_tolerance.csv` |
+| E03 | Convergência e fator de amortecimento | `python -m experiments.convergence` | `results/tables/e03_convergence.csv`, `results/figures/e03_convergence.png` |
+| E04 | Escalabilidade e desempenho (leva ~2 min) | `python -m experiments.scalability` | `results/tables/e04_*.csv`, `results/figures/e04_scalability.png` |
+| E05 | Influência da tolerância na precisão | `python -m experiments.tolerance` | `results/tables/e05_tolerance.csv`, `results/figures/e05_tolerance.png` |
 | E06 | Aplicação em rede real (Email-Eu-core) | `python -m experiments.real_network` | `results/tables/e06_*.csv`, `results/figures/e06_top20_subgraph.png` |

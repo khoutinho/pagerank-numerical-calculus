@@ -1,0 +1,5 @@
+metodo,expoente_observado,n_minimo
+power,2.7132278216931147,500
+jacobi,2.539686277307387,500
+gauss_seidel,2.0801495622728887,500
+gaussian_elimination,3.2113653294038746,500

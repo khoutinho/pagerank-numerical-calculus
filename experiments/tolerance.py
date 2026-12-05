@@ -22,6 +22,8 @@ Saída:
 - ``results/tables/e05_tolerance.csv``: para cada grafo, método iterativo e
   tolerância, iterações, convergência, resíduo, erro verdadeiro, cota do erro
   e se o top-10 coincide com o da referência.
+- ``results/figures/e05_tolerance.png``: erro verdadeiro × tolerância e
+  iterações × tolerância no Email-Eu-core.
 
 O Kendall tau sobre todos os nós não é usado: há nós com PageRank
 exatamente igual (por exemplo, todos os que não recebem links), e ruídos de
@@ -31,6 +33,7 @@ tau nunca chega a 1 mesmo com a solução correta.
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
@@ -39,12 +42,15 @@ from experiments.real_network import ranking
 from src.graphs import load_email_eu_core, random_graph
 from src.methods import SOLVERS
 from src.pagerank import build_linear_system, build_transition_matrix
+from src.visualization import plot_by_method, save_figure, save_table
 
 ALPHA = 0.85
 TOLERANCES = [10.0**-e for e in range(2, 19)]
 ITERATIVE_METHODS = ["power", "jacobi", "gauss_seidel"]
 TOP_K = 10
-TABLES_DIR = Path(__file__).resolve().parent.parent / "results" / "tables"
+ROOT = Path(__file__).resolve().parent.parent
+TABLES_DIR = ROOT / "results" / "tables"
+FIGURES_DIR = ROOT / "results" / "figures"
 
 
 def tolerance_graphs() -> dict[str, nx.DiGraph]:
@@ -89,6 +95,38 @@ def tolerance_sweep(
     return rows
 
 
+def plot_tolerance(table: pd.DataFrame, path: Path) -> Path:
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    plot_by_method(
+        table,
+        "tolerancia",
+        "erro_l1",
+        axes[0],
+        xlabel="tolerância",
+        ylabel="erro verdadeiro ‖r − r*‖₁",
+        title="Erro verdadeiro",
+        logx=True,
+        logy=True,
+    )
+    axes[0].plot(TOLERANCES, TOLERANCES, color="gray", linestyle=":", label="y = x")
+    axes[0].invert_xaxis()
+    axes[0].legend(fontsize=8)
+    plot_by_method(
+        table,
+        "tolerancia",
+        "iteracoes",
+        axes[1],
+        xlabel="tolerância",
+        ylabel="iterações",
+        title="Custo",
+        logx=True,
+        logy=True,
+    )
+    axes[1].invert_xaxis()
+    fig.suptitle("E05 — Influência da tolerância (Email-Eu-core)")
+    return save_figure(fig, path)
+
+
 def main() -> None:
     rows = []
     for graph_name, G in tolerance_graphs().items():
@@ -96,8 +134,10 @@ def main() -> None:
             rows.append({"grafo": graph_name, **row})
     table = pd.DataFrame(rows).astype({"iteracoes": "Int64"})
 
-    TABLES_DIR.mkdir(parents=True, exist_ok=True)
-    table.to_csv(TABLES_DIR / "e05_tolerance.csv", index=False)
+    save_table(table, TABLES_DIR / "e05_tolerance.csv")
+    plot_tolerance(
+        table[table["grafo"] == "email_eu_core"], FIGURES_DIR / "e05_tolerance.png"
+    )
 
     with pd.option_context("display.width", 200, "display.max_columns", None):
         print(table.to_string(index=False))
